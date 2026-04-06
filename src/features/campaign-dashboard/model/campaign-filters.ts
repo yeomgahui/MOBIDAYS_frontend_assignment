@@ -1,4 +1,4 @@
-import { endOfMonth, startOfMonth } from "date-fns";
+import { endOfMonth, format, startOfMonth } from "date-fns";
 
 export const CAMPAIGN_FILTER_STATUSES = ["active", "paused", "ended"] as const;
 export type CampaignFilterStatus = (typeof CAMPAIGN_FILTER_STATUSES)[number];
@@ -31,20 +31,16 @@ export function createDefaultCampaignFilters(): CampaignFilters {
 }
 
 /**
- * 실제 fetch에는 붙이지 않을 수 있으나, 서버 필터 도입 시 그대로 확장할 수 있는 형태입니다.
+ * GET /campaigns 쿼리스트링으로 직렬화합니다.
  * 빈 배열인 다중 필터는 키를 생략합니다(미필터 = 전체).
  */
-export function toCampaignQueryParams(filters: CampaignFilters): Record<
-  string,
-  string | undefined
-> {
-  const params: Record<string, string | undefined> = {};
+export function toCampaignQueryParams(
+  filters: CampaignFilters,
+): Record<string, string> {
+  const params: Record<string, string> = {};
   if (filters.executionRange?.from && filters.executionRange.to) {
-    // 로컬 달력 기준 YYYY-MM-DD (API 규약에 맞게 조정 가능)
-    const fmt = (d: Date) =>
-      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    params.from = fmt(filters.executionRange.from);
-    params.to = fmt(filters.executionRange.to);
+    params.from = format(filters.executionRange.from, "yyyy-MM-dd");
+    params.to = format(filters.executionRange.to, "yyyy-MM-dd");
   }
   if (filters.statuses.length > 0) {
     params.status = filters.statuses.join(",");

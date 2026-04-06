@@ -7,10 +7,7 @@ import { campaignsQueryOptions } from "@/queries/campaigns";
 import { dailyStatsQueryOptions } from "@/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
-import {
-  applyCampaignFilters,
-  filterDailyStatsForCampaignDashboard,
-} from "../model/apply-campaign-filters";
+import { filterDailyStatsForCampaignDashboard } from "../model/apply-campaign-filters";
 import {
   buildDailyTrendChartData,
   type TrendMetric,
@@ -21,18 +18,16 @@ const INITIAL_METRICS: TrendMetric[] = ["impressions", "clicks"];
 
 export function CampaignDailyTrendChart() {
   const { filters } = useCampaignFilters();
-  const campaignsQuery = useQuery(campaignsQueryOptions);
+  const campaignsQuery = useQuery(campaignsQueryOptions(filters));
   const dailyStatsQuery = useQuery(dailyStatsQueryOptions);
 
   const [activeMetrics, setActiveMetrics] =
     useState<TrendMetric[]>(INITIAL_METRICS);
 
-  const filteredCampaigns = useMemo(() => {
-    if (!campaignsQuery.data) {
-      return [];
-    }
-    return applyCampaignFilters(campaignsQuery.data, filters);
-  }, [campaignsQuery.data, filters]);
+  const filteredCampaigns = useMemo(
+    () => campaignsQuery.data ?? [],
+    [campaignsQuery.data],
+  );
 
   const visibleCampaignIds = useMemo(
     () => new Set(filteredCampaigns.map((c) => c.id)),

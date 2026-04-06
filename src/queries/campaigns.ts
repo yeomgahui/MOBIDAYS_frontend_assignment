@@ -1,10 +1,17 @@
 import { queryOptions } from "@tanstack/react-query";
 
 import { fetchCampaigns } from "@/api/campaigns";
+import {
+  toCampaignQueryParams,
+  type CampaignFilters,
+} from "@/features/campaign-dashboard/model/campaign-filters";
 
-export const campaignsQueryKey = ["campaigns"] as const;
+export const campaignsQueryKeyBase = ["campaigns"] as const;
 
-export const campaignsQueryOptions = queryOptions({
-  queryKey: campaignsQueryKey,
-  queryFn: fetchCampaigns,
-});
+export function campaignsQueryOptions(filters: CampaignFilters) {
+  const params = toCampaignQueryParams(filters);
+  return queryOptions({
+    queryKey: [...campaignsQueryKeyBase, params] as const,
+    queryFn: () => fetchCampaigns(params),
+  });
+}
