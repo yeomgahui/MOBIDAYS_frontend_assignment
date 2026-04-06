@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { MswProvider } from "@/providers/msw-provider";
+import { NuqsProvider } from "@/providers/nuqs-provider";
 import { ReactQueryProvider } from "@/providers/react-query-provider";
 import "./globals.css";
 
@@ -31,7 +32,9 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <MswProvider>
-          <ReactQueryProvider>{children}</ReactQueryProvider>
+          <ReactQueryProvider>
+            <NuqsProvider>{children}</NuqsProvider>
+          </ReactQueryProvider>
         </MswProvider>
       </body>
     </html>

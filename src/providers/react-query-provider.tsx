@@ -30,7 +30,7 @@ export function ReactQueryProvider({ children }: ReactQueryProviderProps) {
     <QueryClientProvider client={queryClient}>
       {children}
       {process.env.NODE_ENV === "development" ? (
-        <ReactQueryDevtools buttonPosition="bottom-left" initialIsOpen={false} />
+        <ReactQueryDevtools initialIsOpen={false} />
       ) : null}
     </QueryClientProvider>
   );

@@ -124,3 +124,40 @@ Follow these constraints strictly:
   - API functions (api/)
   - React Query hooks (queries/)
 - Keep API layer separated from UI logic
+
+
+# Date Handling Rules
+
+- Use **date-fns** for all date-related operations
+- Do NOT use native Date APIs directly for formatting, parsing, or calculations unless absolutely necessary
+- Prefer explicit utility functions from date-fns (e.g., format, addDays, startOfMonth, endOfMonth)
+- Keep date logic pure and immutable
+- Avoid manual date calculations (e.g., timestamp math)
+
+## Examples
+
+- Formatting:
+  - use `format(date, 'yyyy-MM-dd')`
+
+- Range:
+  - use `startOfMonth(date)`, `endOfMonth(date)`
+
+- Manipulation:
+  - use `addDays`, `subDays`, `addMonths`, `subMonths`
+
+- Comparison:
+  - use `isBefore`, `isAfter`, `isEqual`
+
+- Difference:
+  - use `differenceInDays`, `differenceInMonths`
+
+## Timezone Handling
+
+- Use `date-fns-tz` when timezone-specific logic is required
+- Do NOT implement timezone logic manually
+
+## Anti-patterns (DO NOT)
+
+- `new Date().getMonth()`
+- Manual timestamp arithmetic (e.g., `Date.now() + 86400000`)
+- Mixing native Date methods with date-fns inconsistently
