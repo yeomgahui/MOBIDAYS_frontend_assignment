@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CampaignsApiTest } from "@/components/common/campaigns-api-test";
+import { DatePickerSamples } from "@/components/common/date-picker-samples";
 import { LineChart } from "@/components/common/charts";
 
 interface SampleChartRow extends Record<string, string | number | undefined> {
@@ -53,6 +54,8 @@ export default function Home() {
         </div>
 
         <CampaignsApiTest />
+
+        <DatePickerSamples />
 
         <section
           className="w-full max-w-full border border-zinc-200 rounded-lg p-4 dark:border-zinc-800"
