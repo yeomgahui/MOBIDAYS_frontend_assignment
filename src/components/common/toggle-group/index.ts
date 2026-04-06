@@ -7,3 +7,7 @@ export {
   type ToggleGroupType,
   type ToggleItemProps,
 } from "./ToggleGroup";
+export {
+  defaultToggleGroupRowClassName,
+  defaultToggleItemClassName,
+} from "./toggle-group-styles";

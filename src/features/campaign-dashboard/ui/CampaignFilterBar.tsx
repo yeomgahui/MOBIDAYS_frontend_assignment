@@ -3,7 +3,11 @@
 import { useCallback, useState } from "react";
 
 import { DatePicker, type DateRange } from "@/components/common/DatePicker";
-import { ToggleGroup, ToggleItem } from "@/components/common/toggle-group";
+import {
+  defaultToggleGroupRowClassName,
+  ToggleGroup,
+  ToggleItem,
+} from "@/components/common/toggle-group";
 
 import {
   CAMPAIGN_FILTER_PLATFORMS,
@@ -11,9 +15,6 @@ import {
   type CampaignFilterPlatform,
   type CampaignFilterStatus,
 } from "../model/campaign-filters";
-
-const toggleItemClassName =
-  "rounded-md border border-zinc-300 px-3 py-1.5 text-sm outline-none transition-colors hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 disabled:opacity-50 dark:border-zinc-600 dark:hover:bg-zinc-900 data-[state=on]:border-zinc-900 data-[state=on]:bg-zinc-100 dark:data-[state=on]:border-zinc-300 dark:data-[state=on]:bg-zinc-800";
 
 const STATUS_LABEL: Record<CampaignFilterStatus, string> = {
   active: "활성",
@@ -123,11 +124,11 @@ export function CampaignFilterBar({
             type="multiple"
             value={statuses}
             onValueChange={handleStatusChange}
-            className="flex flex-wrap gap-2"
+            className={defaultToggleGroupRowClassName}
             aria-label="캠페인 상태 필터"
           >
             {CAMPAIGN_FILTER_STATUSES.map((s) => (
-              <ToggleItem key={s} value={s} className={toggleItemClassName}>
+              <ToggleItem key={s} value={s}>
                 {STATUS_LABEL[s]}
               </ToggleItem>
             ))}
@@ -145,11 +146,11 @@ export function CampaignFilterBar({
             type="multiple"
             value={platforms}
             onValueChange={handlePlatformChange}
-            className="flex flex-wrap gap-2"
+            className={defaultToggleGroupRowClassName}
             aria-label="광고 플랫폼 필터"
           >
             {CAMPAIGN_FILTER_PLATFORMS.map((p) => (
-              <ToggleItem key={p} value={p} className={toggleItemClassName}>
+              <ToggleItem key={p} value={p}>
                 {p}
               </ToggleItem>
             ))}

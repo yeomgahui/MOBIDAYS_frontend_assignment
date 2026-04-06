@@ -1,6 +1,6 @@
 "use client";
 
-import type { DataKey } from "recharts";
+import type { DataKey, TooltipProps } from "recharts";
 import {
   CartesianGrid,
   Legend,
@@ -28,21 +28,34 @@ export interface LineChartProps<
   series: readonly LineChartSeries<T>[];
   height?: number;
   className?: string;
+  xAxisTickFormatter?: (value: string | number, index: number) => string;
+  tooltipContent?: TooltipProps["content"];
 }
 
 export function LineChart<T extends Record<string, string | number | undefined>>(
   props: LineChartProps<T>,
 ) {
-  const { data, xDataKey, series, height = 300, className } = props;
+  const {
+    data,
+    xDataKey,
+    series,
+    height = 300,
+    className,
+    xAxisTickFormatter,
+    tooltipContent,
+  } = props;
 
   return (
     <div className={className}>
       <ChartShell height={height} width="100%">
         <RechartsLineChart<T> data={[...data]}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis<T> dataKey={xDataKey as DataKey<T>} />
+          <XAxis<T>
+            dataKey={xDataKey as DataKey<T>}
+            tickFormatter={xAxisTickFormatter}
+          />
           <YAxis />
-          <Tooltip />
+          <Tooltip content={tooltipContent} />
           <Legend />
           {series.map((item) => (
             <Line

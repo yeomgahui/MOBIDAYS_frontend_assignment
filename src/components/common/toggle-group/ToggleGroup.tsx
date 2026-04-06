@@ -13,6 +13,8 @@ import {
   type ReactNode,
 } from "react";
 
+import { defaultToggleItemClassName } from "./toggle-group-styles";
+
 export type ToggleGroupType = "single" | "multiple";
 
 interface ToggleGroupBaseProps {
@@ -369,6 +371,7 @@ function ToggleGroup(props: ToggleGroupProps) {
 export interface ToggleItemProps {
   value: string;
   disabled?: boolean;
+  /** 미지정 시 `defaultToggleItemClassName`(필터 바와 동일한 칩 스타일)이 적용됩니다. */
   className?: string;
   children: ReactNode;
   /** 폼 내부에서 submit 방지 등 */
@@ -447,7 +450,7 @@ function ToggleItem({
       type={nativeButtonType}
       id={itemId}
       tabIndex={tabIndex}
-      className={className}
+      className={className ?? defaultToggleItemClassName}
       disabled={mergedDisabled}
       aria-pressed={pressed}
       data-state={pressed ? "on" : "off"}

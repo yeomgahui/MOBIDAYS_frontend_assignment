@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 
-import { ToggleGroup, ToggleItem } from "@/components/common/toggle-group";
-
-const itemClassName =
-  "rounded-md border border-zinc-300 px-3 py-1.5 text-sm outline-none transition-colors hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 disabled:opacity-50 dark:border-zinc-600 dark:hover:bg-zinc-900 data-[state=on]:border-zinc-900 data-[state=on]:bg-zinc-100 dark:data-[state=on]:border-zinc-300 dark:data-[state=on]:bg-zinc-800";
+import {
+  defaultToggleGroupRowClassName,
+  ToggleGroup,
+  ToggleItem,
+} from "@/components/common/toggle-group";
 
 export function ToggleGroupSamples() {
   const [singleControlled, setSingleControlled] = useState<string | undefined>(
@@ -31,18 +32,12 @@ export function ToggleGroupSamples() {
           <ToggleGroup
             type="single"
             defaultValue="b"
-            className="flex flex-wrap gap-2"
+            className={defaultToggleGroupRowClassName}
             aria-label="비제어 단일 토글"
           >
-            <ToggleItem value="a" className={itemClassName}>
-              옵션 A
-            </ToggleItem>
-            <ToggleItem value="b" className={itemClassName}>
-              옵션 B
-            </ToggleItem>
-            <ToggleItem value="c" className={itemClassName}>
-              옵션 C
-            </ToggleItem>
+            <ToggleItem value="a">옵션 A</ToggleItem>
+            <ToggleItem value="b">옵션 B</ToggleItem>
+            <ToggleItem value="c">옵션 C</ToggleItem>
           </ToggleGroup>
         </div>
 
@@ -54,18 +49,12 @@ export function ToggleGroupSamples() {
             type="single"
             value={singleControlled}
             onValueChange={setSingleControlled}
-            className="flex flex-wrap gap-2"
+            className={defaultToggleGroupRowClassName}
             aria-label="제어 단일 토글"
           >
-            <ToggleItem value="sm" className={itemClassName}>
-              sm
-            </ToggleItem>
-            <ToggleItem value="md" className={itemClassName}>
-              md
-            </ToggleItem>
-            <ToggleItem value="lg" className={itemClassName}>
-              lg
-            </ToggleItem>
+            <ToggleItem value="sm">sm</ToggleItem>
+            <ToggleItem value="md">md</ToggleItem>
+            <ToggleItem value="lg">lg</ToggleItem>
           </ToggleGroup>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             현재 값: {singleControlled ?? "(없음)"}
@@ -80,18 +69,12 @@ export function ToggleGroupSamples() {
             type="multiple"
             value={multiControlled}
             onValueChange={setMultiControlled}
-            className="flex flex-wrap gap-2"
+            className={defaultToggleGroupRowClassName}
             aria-label="서식 다중 토글"
           >
-            <ToggleItem value="bold" className={itemClassName}>
-              굵게
-            </ToggleItem>
-            <ToggleItem value="italic" className={itemClassName}>
-              기울임
-            </ToggleItem>
-            <ToggleItem value="underline" className={itemClassName}>
-              밑줄
-            </ToggleItem>
+            <ToggleItem value="bold">굵게</ToggleItem>
+            <ToggleItem value="italic">기울임</ToggleItem>
+            <ToggleItem value="underline">밑줄</ToggleItem>
           </ToggleGroup>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             선택됨: {multiControlled.length ? multiControlled.join(", ") : "(없음)"}
@@ -109,15 +92,9 @@ export function ToggleGroupSamples() {
             className="inline-flex flex-col gap-2"
             aria-label="세로 단일 토글"
           >
-            <ToggleItem value="1" className={itemClassName}>
-              첫째
-            </ToggleItem>
-            <ToggleItem value="2" className={itemClassName}>
-              둘째
-            </ToggleItem>
-            <ToggleItem value="3" className={itemClassName}>
-              셋째
-            </ToggleItem>
+            <ToggleItem value="1">첫째</ToggleItem>
+            <ToggleItem value="2">둘째</ToggleItem>
+            <ToggleItem value="3">셋째</ToggleItem>
           </ToggleGroup>
         </div>
       </div>
