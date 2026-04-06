@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 
-import { DatePicker, type DateRange } from "@/components/common/DatePicker";
+import { DatePicker, type DateRange } from "@/components/common/date-picker";
 import {
   defaultToggleGroupRowClassName,
   ToggleGroup,
