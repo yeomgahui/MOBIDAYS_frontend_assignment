@@ -1,4 +1,4 @@
-import type { DailyStat } from "@/types/daily-stat";
+import type { DailyStat } from "@/types";
 
 export async function fetchDailyStats(): Promise<DailyStat[]> {
   const res = await fetch("/daily_stats");

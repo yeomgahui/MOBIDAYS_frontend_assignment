@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { MswProvider } from "@/mocks/msw-provider";
-import { ReactQueryProvider } from "@/lib/react-query-provider";
+import { MswProvider } from "@/providers/msw-provider";
+import { ReactQueryProvider } from "@/providers/react-query-provider";
 import "./globals.css";
 
 const geistSans = Geist({

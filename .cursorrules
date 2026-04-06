@@ -85,6 +85,7 @@ src/
   lib/           # utils, api client, query client
   queries/       # React Query options
   types/         # global types
+  provider/       # providers
 
 
 

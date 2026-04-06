@@ -24,7 +24,7 @@ export function MswProvider({ children }: MswProviderProps) {
     let cancelled = false;
 
     void (async () => {
-      const { worker } = await import("./browser");
+      const { worker } = await import("@/mocks/browser");
       await worker.start({
         onUnhandledRequest: "bypass",
       });

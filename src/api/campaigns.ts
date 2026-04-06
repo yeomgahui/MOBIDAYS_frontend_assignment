@@ -1,4 +1,4 @@
-import type { Campaign } from "@/types/campaign";
+import type { Campaign } from "@/types";
 
 export async function fetchCampaigns(): Promise<Campaign[]> {
   const res = await fetch("/campaigns");
