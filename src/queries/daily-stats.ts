@@ -1,10 +1,17 @@
 import { queryOptions } from "@tanstack/react-query";
 
 import { fetchDailyStats } from "@/api/daily-stats";
+import {
+  toExecutionRangeQueryParams,
+  type CampaignFilters,
+} from "@/features/campaign-dashboard/model/campaign-filters";
 
-export const dailyStatsQueryKey = ["daily_stats"] as const;
+export const dailyStatsQueryKeyBase = ["daily_stats"] as const;
 
-export const dailyStatsQueryOptions = queryOptions({
-  queryKey: dailyStatsQueryKey,
-  queryFn: fetchDailyStats,
-});
+export function dailyStatsQueryOptions(filters: CampaignFilters) {
+  const params = toExecutionRangeQueryParams(filters.executionRange);
+  return queryOptions({
+    queryKey: [...dailyStatsQueryKeyBase, params] as const,
+    queryFn: () => fetchDailyStats(params),
+  });
+}

@@ -31,17 +31,28 @@ export function createDefaultCampaignFilters(): CampaignFilters {
 }
 
 /**
+ * 실행 기간만 GET 쿼리스트링으로 직렬화합니다 (`/daily_stats` 등).
+ * from·to가 모두 있을 때만 키를 넣습니다.
+ */
+export function toExecutionRangeQueryParams(
+  executionRange: CampaignFilters["executionRange"],
+): Record<string, string> {
+  const params: Record<string, string> = {};
+  if (executionRange?.from && executionRange.to) {
+    params.from = format(executionRange.from, "yyyy-MM-dd");
+    params.to = format(executionRange.to, "yyyy-MM-dd");
+  }
+  return params;
+}
+
+/**
  * GET /campaigns 쿼리스트링으로 직렬화합니다.
  * 빈 배열인 다중 필터는 키를 생략합니다(미필터 = 전체).
  */
 export function toCampaignQueryParams(
   filters: CampaignFilters,
 ): Record<string, string> {
-  const params: Record<string, string> = {};
-  if (filters.executionRange?.from && filters.executionRange.to) {
-    params.from = format(filters.executionRange.from, "yyyy-MM-dd");
-    params.to = format(filters.executionRange.to, "yyyy-MM-dd");
-  }
+  const params = toExecutionRangeQueryParams(filters.executionRange);
   if (filters.statuses.length > 0) {
     params.status = filters.statuses.join(",");
   }

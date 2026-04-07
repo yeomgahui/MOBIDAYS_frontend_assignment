@@ -18,7 +18,7 @@ import { dailyStatsQueryOptions } from "@/queries/daily-stats";
 import type { Campaign } from "@/types/campaign";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
-import { filterDailyStatsForCampaignDashboard } from "../model/apply-campaign-filters";
+import { filterDailyStatsByVisibleCampaigns } from "../model/apply-campaign-filters";
 import {
   buildCampaignManagementRows,
   campaignManagementTotalPages,
@@ -442,7 +442,7 @@ function CampaignManagementTablePanel({
 export function CampaignManagementTable() {
   const { filters } = useCampaignFilters();
   const campaignsQuery = useQuery(campaignsQueryOptions(filters));
-  const dailyStatsQuery = useQuery(dailyStatsQueryOptions);
+  const dailyStatsQuery = useQuery(dailyStatsQueryOptions(filters));
 
   const [searchQuery, setSearchQuery] = useState("");
   const [sort, setSort] = useState<CampaignManagementSortState | null>(null);
@@ -470,12 +470,11 @@ export function CampaignManagementTable() {
     if (!dailyStatsQuery.data) {
       return [];
     }
-    return filterDailyStatsForCampaignDashboard(
+    return filterDailyStatsByVisibleCampaigns(
       dailyStatsQuery.data,
-      filters,
       visibleCampaignIds,
     );
-  }, [dailyStatsQuery.data, filters, visibleCampaignIds]);
+  }, [dailyStatsQuery.data, visibleCampaignIds]);
 
   const baseRows = useMemo(
     () =>
