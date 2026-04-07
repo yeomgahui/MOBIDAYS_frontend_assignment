@@ -10,6 +10,7 @@ import {
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
 import { CampaignDailyTrendChart } from "./CampaignDailyTrendChart";
 import { CampaignFilterBar } from "./CampaignFilterBar";
+import { CampaignManagementTable } from "./CampaignManagementTable";
 
 export function CampaignDashboard() {
   const { filters, setFilters, resetFilters } = useCampaignFilters();
@@ -57,6 +58,8 @@ export function CampaignDashboard() {
         onPlatformsChange={handlePlatformsChange}
         onReset={handleReset}
       />
+
+      <CampaignManagementTable />
 
       <CampaignDailyTrendChart />
     </div>

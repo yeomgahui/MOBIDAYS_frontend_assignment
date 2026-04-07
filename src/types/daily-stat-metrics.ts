@@ -1,8 +1,21 @@
-/** 일별 행 기준 파생 비율·ROAS (저장 필드와 분리) */
+/** 일별·집계 행 기준 파생 지표(명세 2.3: 합산 데이터 기준 실시간 계산) */
 export interface DailyStatMetrics {
-  ctr: number;
-  cpc: number;
-  cvr: number;
+  /**
+   * CTR (%): (총 클릭 / 총 노출) × 100.
+   * 노출 0이면 분모 없음 → null.
+   */
+  ctr: number | null;
+  /**
+   * CPC (원): 총 집행 비용 / 총 클릭.
+   * 클릭 0이면 null.
+   */
+  cpc: number | null;
+  /** 전환율(비율). 클릭 0이면 null. */
+  cvr: number | null;
+  /**
+   * ROAS (%): (총 전환 가치 / 총 집행 비용) × 100.
+   * 집행 비용 0이거나 전환 가치 합을 계산할 수 없으면 null.
+   */
   roas: number | null;
 }
 

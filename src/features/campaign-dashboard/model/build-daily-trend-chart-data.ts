@@ -1,5 +1,6 @@
 import { compareAsc, isValid, parseISO } from "date-fns";
 
+import { toNonNegativeFiniteMetric } from "@/lib/metrics/daily-stat";
 import type { DailyStat } from "@/types";
 
 export type TrendMetric = "impressions" | "clicks";
@@ -37,8 +38,8 @@ export function buildDailyTrendChartData(
       continue;
     }
     const prev = byDate.get(d) ?? { impressions: 0, clicks: 0 };
-    prev.impressions += row.impressions;
-    prev.clicks += row.clicks;
+    prev.impressions += toNonNegativeFiniteMetric(row.impressions);
+    prev.clicks += toNonNegativeFiniteMetric(row.clicks);
     byDate.set(d, prev);
   }
 
