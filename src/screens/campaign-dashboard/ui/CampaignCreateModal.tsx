@@ -12,7 +12,7 @@ import {
   ModalDescription,
   ModalTitle,
 } from "@/shared/ui/modal";
-import { useCreateCampaignMutation } from "@/shared/queries/campaign-mutations";
+import { useCreateCampaignMutation } from "@/screens/campaign-dashboard/queries/campaign-mutations";
 
 import {
   campaignCreateSchema,

@@ -4,7 +4,7 @@ import { fetchCampaigns } from "@/shared/api/campaigns";
 import {
   toCampaignQueryParams,
   type CampaignFilters,
-} from "@/features/campaign-dashboard/model/campaign-filters";
+} from "@/screens/campaign-dashboard/model/campaign-filters";
 
 export const campaignsQueryKeyBase = ["campaigns"] as const;
 

@@ -1,4 +1,4 @@
-import { CampaignDashboard } from "@/features/campaign-dashboard/ui/CampaignDashboard";
+import { CampaignDashboard } from "@/screens/campaign-dashboard/ui/CampaignDashboard";
 
 export default function Home() {
   return (

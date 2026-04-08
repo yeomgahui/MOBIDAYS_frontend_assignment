@@ -6,8 +6,8 @@ import { useQuery } from "@tanstack/react-query";
 import { DonutChart, type DonutChartDatum } from "@/shared/ui/charts/DonutChart";
 import { ChartCapsuleToggle } from "@/shared/ui/toggle-group";
 import { formatCompactCount, formatKrw } from "@/shared/lib/format";
-import { campaignsQueryOptions } from "@/shared/queries/campaigns";
-import { dailyStatsQueryOptions } from "@/shared/queries/daily-stats";
+import { campaignsQueryOptions } from "@/screens/campaign-dashboard/queries/campaigns";
+import { dailyStatsQueryOptions } from "@/screens/campaign-dashboard/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
 import { filterDailyStatsByVisibleCampaigns } from "../model/apply-campaign-filters";

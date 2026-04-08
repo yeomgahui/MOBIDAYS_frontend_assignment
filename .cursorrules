@@ -70,22 +70,20 @@ You are an expert senior software engineer specializing in modern web developmen
 Follow this folder structure strictly:
 
 src/
-  features/
-    <feature>/
-      ui/        # page + UI components
-      hooks/     # feature-specific hooks
-      api/       # API functions
-      model/     # types, constants, domain logic
-      index.ts
-
   shared/
     ui/          # reusable UI components (Button, Input, charts, etc.)
     lib/         # utils, pure helpers (date, format, metrics)
     types/       # global types
     api/         # API client functions
-    queries/     # React Query options
 
-  hooks/         # shared hooks
+  screens/
+    campaign-dashboard/
+      ui/
+      queries/   # React Query options for the dashboard screen
+      hooks/
+      model/
+
+  mocks/         # msw mock
   provider/       # providers
 
 
@@ -123,7 +121,7 @@ Follow these constraints strictly:
 - Do NOT bypass API layer by importing JSON directly
 - Always create:
   - API functions (shared/api/)
-  - React Query hooks (shared/queries/)
+  - Screen-scoped React Query options (e.g. screens/dashboard/queries/)
 - Keep API layer separated from UI logic
 
 
