@@ -3,11 +3,11 @@
 import { useCallback, useMemo } from "react";
 import { format, isValid, parseISO } from "date-fns";
 
-import { LineChart, type LineChartSeries } from "@/components/common/charts/LineChart";
+import { LineChart, type LineChartSeries } from "@/components/charts/LineChart";
 import {
   defaultToggleGroupRowClassName,
   ToggleGroup,
-} from "@/components/common/toggle-group";
+} from "@/components/toggle-group";
 
 import type {
   DailyTrendChartRow,

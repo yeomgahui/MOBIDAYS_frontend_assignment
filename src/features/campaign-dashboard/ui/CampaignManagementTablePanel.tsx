@@ -7,7 +7,7 @@ import {
   type ChangeEvent,
 } from "react";
 
-import { PaginationBar } from "@/components/common/pagination-bar";
+import { PaginationBar } from "@/components/pagination-bar";
 import {
   SortableTableHead,
   TableHeaderCheckbox,

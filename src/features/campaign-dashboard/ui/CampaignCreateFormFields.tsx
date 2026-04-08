@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import {
   DatePicker,
   type DateRange,
-} from "@/components/common/date-picker";
+} from "@/components/date-picker";
 import type {
   Control,
   FieldErrors,
@@ -18,7 +18,7 @@ import {
   defaultToggleGroupRowClassName,
   ToggleGroup,
   ToggleItem,
-} from "@/components/common/toggle-group";
+} from "@/components/toggle-group";
 
 import {
   CAMPAIGN_FILTER_PLATFORMS,
