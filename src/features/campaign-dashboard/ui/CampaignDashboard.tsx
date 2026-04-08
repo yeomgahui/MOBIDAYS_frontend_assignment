@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import {
   createDefaultCampaignFilters,
@@ -8,12 +8,14 @@ import {
   type CampaignFilterStatus,
 } from "../model/campaign-filters";
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
+import { CampaignCreateModal } from "./CampaignCreateModal";
 import { CampaignDailyTrendChart } from "./CampaignDailyTrendChart";
 import { CampaignFilterBar } from "./CampaignFilterBar";
 import { CampaignManagementTable } from "./CampaignManagementTable";
 
 export function CampaignDashboard() {
   const { filters, setFilters, resetFilters } = useCampaignFilters();
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   const fallbackRange = useMemo(
     () => createDefaultCampaignFilters().executionRange!,
@@ -47,6 +49,10 @@ export function CampaignDashboard() {
     resetFilters();
   }, [resetFilters]);
 
+  const handleRegisterClick = useCallback(() => {
+    setIsCreateModalOpen(true);
+  }, []);
+
   return (
     <div className="flex w-full flex-col gap-6">
       <CampaignFilterBar
@@ -57,6 +63,12 @@ export function CampaignDashboard() {
         onStatusesChange={handleStatusesChange}
         onPlatformsChange={handlePlatformsChange}
         onReset={handleReset}
+        onRegisterClick={handleRegisterClick}
+      />
+
+      <CampaignCreateModal
+        open={isCreateModalOpen}
+        onOpenChange={setIsCreateModalOpen}
       />
 
       <CampaignManagementTable />

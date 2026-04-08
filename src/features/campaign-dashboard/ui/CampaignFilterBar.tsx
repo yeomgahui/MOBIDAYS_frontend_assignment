@@ -30,6 +30,7 @@ export interface CampaignFilterBarProps {
   onStatusesChange: (next: CampaignFilterStatus[]) => void;
   onPlatformsChange: (next: CampaignFilterPlatform[]) => void;
   onReset: () => void;
+  onRegisterClick?: () => void;
 }
 
 function MultiSummaryLabel({ emptyLabel }: { emptyLabel: string }) {
@@ -48,6 +49,7 @@ export function CampaignFilterBar({
   onStatusesChange,
   onPlatformsChange,
   onReset,
+  onRegisterClick,
 }: CampaignFilterBarProps) {
   const [rangeDraft, setRangeDraft] = useState<DateRange | undefined>(() => ({
     from: committedRange.from,
@@ -93,6 +95,13 @@ export function CampaignFilterBar({
   const handleResetClick = useCallback(() => {
     onReset();
   }, [onReset]);
+
+  const handleRegisterClick = useCallback(() => {
+    onRegisterClick?.();
+  }, [onRegisterClick]);
+
+  const toolbarButtonClassName =
+    "shrink-0 rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800";
 
   return (
     <section
@@ -157,13 +166,24 @@ export function CampaignFilterBar({
           </ToggleGroup>
         </div>
 
-        <button
-          type="button"
-          onClick={handleResetClick}
-          className="ml-auto shrink-0 rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
-        >
-          초기화
-        </button>
+        <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2">
+          {onRegisterClick ? (
+            <button
+              type="button"
+              onClick={handleRegisterClick}
+              className={toolbarButtonClassName}
+            >
+              캠페인 등록
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={handleResetClick}
+            className={toolbarButtonClassName}
+          >
+            초기화
+          </button>
+        </div>
       </div>
     </section>
   );

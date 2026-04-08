@@ -9,6 +9,12 @@ import {
   defaultDatePickerTriggerClassName,
 } from "./date-picker-styles";
 
+function mergeTriggerClassName(override?: string): string {
+  return [defaultDatePickerTriggerClassName, override ?? ""]
+    .filter(Boolean)
+    .join(" ");
+}
+
 export interface DatePickerPopoverShellProps {
   label: string;
   placeholder: string;
@@ -51,7 +57,11 @@ export function DatePickerPopoverShell({
   }
 
   return (
-    <div className={className ?? "relative inline-block text-left"}>
+    <div
+      className={["relative inline-block min-w-0 text-left", className ?? ""]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {open ? (
         <button
           type="button"
@@ -70,7 +80,7 @@ export function DatePickerPopoverShell({
         aria-expanded={open}
         aria-controls={listboxId}
         onClick={handleToggle}
-        className={triggerClassName ?? defaultDatePickerTriggerClassName}
+        className={mergeTriggerClassName(triggerClassName)}
       >
         <span
           className={
