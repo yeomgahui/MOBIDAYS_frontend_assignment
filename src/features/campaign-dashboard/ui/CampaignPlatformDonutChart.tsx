@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { DonutChart, type DonutChartDatum } from "@/components/charts/DonutChart";
 import { ChartCapsuleToggle } from "@/components/toggle-group";
-import { formatCompactCount, formatKrw } from "@/lib/format/krw-and-count";
+import { formatCompactCount, formatKrw } from "@/lib/format";
 import { campaignsQueryOptions } from "@/queries/campaigns";
 import { dailyStatsQueryOptions } from "@/queries/daily-stats";
 

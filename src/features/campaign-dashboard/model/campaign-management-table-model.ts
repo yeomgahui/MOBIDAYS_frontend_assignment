@@ -1,7 +1,7 @@
 import { compareAsc } from "date-fns";
 
-import { parseDateString } from "@/lib/date-string";
-import { aggregateCampaignMetrics } from "@/lib/metrics/daily-stat";
+import { parseDateString } from "@/lib/date";
+import { aggregateCampaignMetrics } from "@/lib/metrics";
 import type { Campaign } from "@/types/campaign";
 import type { DailyStat } from "@/types/daily-stat";
 import type { DateString } from "@/types/date-string";

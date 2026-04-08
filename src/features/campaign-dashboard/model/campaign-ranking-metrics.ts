@@ -2,7 +2,7 @@ import {
   formatCpcWonCell,
   formatCtrCell,
   formatRoasPercentCell,
-} from "@/lib/format/campaign-metric-format";
+} from "@/lib/format";
 
 import type { CampaignManagementTableRow } from "./campaign-management-table-model";
 

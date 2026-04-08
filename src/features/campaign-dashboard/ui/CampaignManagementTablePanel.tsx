@@ -19,8 +19,8 @@ import {
   formatCpcWonCell,
   formatCtrCell,
   formatRoasPercentCell,
-} from "@/lib/format/campaign-metric-format";
-import { formatKrw } from "@/lib/format/krw-and-count";
+  formatKrw,
+} from "@/lib/format";
 
 import {
   type CampaignManagementBulkStatus,

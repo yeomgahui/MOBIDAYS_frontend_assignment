@@ -1,4 +1,4 @@
-import { normalizeDailyStatRow, toNonNegativeFiniteMetric } from "@/lib/metrics/daily-stat";
+import { normalizeDailyStatRow, toNonNegativeFiniteMetric } from "@/lib/metrics";
 import type { Campaign } from "@/types/campaign";
 import type { DailyStat } from "@/types/daily-stat";
 
