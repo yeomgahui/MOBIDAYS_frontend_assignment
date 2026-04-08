@@ -2,8 +2,8 @@ import type {
   AggregateCampaignMetricsResult,
   AggregatedCampaignMetrics,
   DailyStatMetrics,
-} from "@/types/daily-stat-metrics";
-import type { DailyStat } from "@/types";
+} from "@/shared/types/daily-stat-metrics";
+import type { DailyStat } from "@/shared/types";
 
 /**
  * API/목 JSON에서 숫자가 문자열·누락·NaN인 경우를 합산 전에 보정합니다.

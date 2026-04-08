@@ -1,4 +1,4 @@
-import type { DateString } from "@/types/date-string";
+import type { DateString } from "@/shared/types/date-string";
 
 /**
  * `YYYY-MM-DD` 또는 `YYYY/MM/DD` 형식을 UTC 자정 기준 `Date`로 파싱합니다.

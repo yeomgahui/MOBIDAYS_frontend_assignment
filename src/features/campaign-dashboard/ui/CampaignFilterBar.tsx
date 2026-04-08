@@ -2,12 +2,12 @@
 
 import { useCallback, useState } from "react";
 
-import { DatePicker, type DateRange } from "@/components/date-picker";
+import { DatePicker, type DateRange } from "@/shared/ui/date-picker";
 import {
   defaultToggleGroupRowClassName,
   ToggleGroup,
   ToggleItem,
-} from "@/components/toggle-group";
+} from "@/shared/ui/toggle-group";
 
 import {
   CAMPAIGN_FILTER_PLATFORMS,

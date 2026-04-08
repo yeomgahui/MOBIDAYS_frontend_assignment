@@ -1,8 +1,8 @@
 import { format, isValid, parse } from "date-fns";
 import { http, HttpResponse } from "msw";
 
-import type { CreateCampaignRequest } from "@/api/campaigns";
-import type { Campaign } from "@/types";
+import type { CreateCampaignRequest } from "@/shared/api/campaigns";
+import type { Campaign } from "@/shared/types";
 
 import { campaigns as campaignsSeed } from "../fixtures";
 import { getMockCampaignsGetListBody } from "../lib/mock-campaigns-get-list";

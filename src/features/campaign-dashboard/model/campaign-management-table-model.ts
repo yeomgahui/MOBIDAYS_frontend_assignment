@@ -1,10 +1,10 @@
 import { compareAsc } from "date-fns";
 
-import { parseDateString } from "@/lib/date";
-import { aggregateCampaignMetrics } from "@/lib/metrics";
-import type { Campaign } from "@/types/campaign";
-import type { DailyStat } from "@/types/daily-stat";
-import type { DateString } from "@/types/date-string";
+import { parseDateString } from "@/shared/lib/date";
+import { aggregateCampaignMetrics } from "@/shared/lib/metrics";
+import type { Campaign } from "@/shared/types/campaign";
+import type { DailyStat } from "@/shared/types/daily-stat";
+import type { DateString } from "@/shared/types/date-string";
 
 /** 벌크/오버라이드에 쓰는 상태 값(API `CampaignStatus`의 부분집합) */
 export type CampaignManagementBulkStatus = "active" | "paused" | "ended";

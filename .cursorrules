@@ -42,8 +42,8 @@ You are an expert senior software engineer specializing in modern web developmen
 - File structure: exported component, subcomponents, helpers, static content, types
 
 # Naming Conventions
-- Directory names use lowercase with dashes (components/auth-wizard)
-- Component file names use PascalCase (ui/AuthWizard.tsx)
+- Directory names use lowercase with dashes (shared/ui/auth-wizard)
+- Component file names use PascalCase (shared/ui/AuthWizard.tsx)
 - Prefix event handlers with "handle" (handleClick, handleSubmit)
 
 # TypeScript Usage
@@ -78,12 +78,14 @@ src/
       model/     # types, constants, domain logic
       index.ts
 
-  components/    # reusable UI components (Button, Input, etc.)
+  shared/
+    ui/          # reusable UI components (Button, Input, charts, etc.)
+    lib/         # utils, pure helpers (date, format, metrics)
+    types/       # global types
+    api/         # API client functions
+    queries/     # React Query options
 
   hooks/         # shared hooks
-  lib/           # utils, api client, query client
-  queries/       # React Query options
-  types/         # global types
   provider/       # providers
 
 
@@ -120,8 +122,8 @@ Follow these constraints strictly:
 
 - Do NOT bypass API layer by importing JSON directly
 - Always create:
-  - API functions (api/)
-  - React Query hooks (queries/)
+  - API functions (shared/api/)
+  - React Query hooks (shared/queries/)
 - Keep API layer separated from UI logic
 
 

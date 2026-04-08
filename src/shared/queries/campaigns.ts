@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { fetchCampaigns } from "@/api/campaigns";
+import { fetchCampaigns } from "@/shared/api/campaigns";
 import {
   toCampaignQueryParams,
   type CampaignFilters,

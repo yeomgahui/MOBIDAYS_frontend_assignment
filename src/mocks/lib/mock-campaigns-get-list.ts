@@ -1,7 +1,7 @@
 import { format, parse } from "date-fns";
 
-import type { Campaign } from "@/types";
-import type { DateString } from "@/types/date-string";
+import type { Campaign } from "@/shared/types";
+import type { DateString } from "@/shared/types/date-string";
 
 /** `GET /campaigns` mock — 쿼리 ↔ 로컬 필터 (API 규약과 features 모델과 동일하게 유지) */
 const MOCK_STATUSES = ["active", "paused", "ended"] as const;

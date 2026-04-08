@@ -1,7 +1,7 @@
 import { compareAsc, isValid, parseISO } from "date-fns";
 
-import { toNonNegativeFiniteMetric } from "@/lib/metrics";
-import type { DailyStat } from "@/types";
+import { toNonNegativeFiniteMetric } from "@/shared/lib/metrics";
+import type { DailyStat } from "@/shared/types";
 
 export type TrendMetric = "impressions" | "clicks";
 

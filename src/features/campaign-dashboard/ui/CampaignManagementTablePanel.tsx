@@ -7,20 +7,20 @@ import {
   type ChangeEvent,
 } from "react";
 
-import { PaginationBar } from "@/components/pagination-bar";
+import { PaginationBar } from "@/shared/ui/pagination-bar";
 import {
   SortableTableHead,
   TableHeaderCheckbox,
   type TableHeaderCheckboxState,
-} from "@/components/table";
-import type { Campaign } from "@/types/campaign";
+} from "@/shared/ui/table";
+import type { Campaign } from "@/shared/types/campaign";
 
 import {
   formatCpcWonCell,
   formatCtrCell,
   formatRoasPercentCell,
   formatKrw,
-} from "@/lib/format";
+} from "@/shared/lib/format";
 
 import {
   type CampaignManagementBulkStatus,

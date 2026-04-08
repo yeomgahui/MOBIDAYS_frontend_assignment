@@ -3,8 +3,8 @@
 import { useCallback, useMemo } from "react";
 import { format, isValid, parseISO } from "date-fns";
 
-import { LineChart, type LineChartSeries } from "@/components/charts/LineChart";
-import { ChartCapsuleToggle } from "@/components/toggle-group";
+import { LineChart, type LineChartSeries } from "@/shared/ui/charts/LineChart";
+import { ChartCapsuleToggle } from "@/shared/ui/toggle-group";
 
 import type {
   DailyTrendChartRow,

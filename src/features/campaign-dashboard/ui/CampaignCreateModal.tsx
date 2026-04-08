@@ -11,8 +11,8 @@ import {
   ModalContent,
   ModalDescription,
   ModalTitle,
-} from "@/components/modal";
-import { useCreateCampaignMutation } from "@/queries/campaign-mutations";
+} from "@/shared/ui/modal";
+import { useCreateCampaignMutation } from "@/shared/queries/campaign-mutations";
 
 import {
   campaignCreateSchema,

@@ -1,6 +1,6 @@
-import { normalizeDailyStatRow, toNonNegativeFiniteMetric } from "@/lib/metrics";
-import type { Campaign } from "@/types/campaign";
-import type { DailyStat } from "@/types/daily-stat";
+import { normalizeDailyStatRow, toNonNegativeFiniteMetric } from "@/shared/lib/metrics";
+import type { Campaign } from "@/shared/types/campaign";
+import type { DailyStat } from "@/shared/types/daily-stat";
 
 import {
   CAMPAIGN_FILTER_PLATFORMS,

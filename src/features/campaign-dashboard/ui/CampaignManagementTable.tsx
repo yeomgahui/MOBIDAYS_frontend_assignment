@@ -3,9 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 
-import { type TableHeaderCheckboxState } from "@/components/table";
-import { campaignsQueryOptions } from "@/queries/campaigns";
-import { dailyStatsQueryOptions } from "@/queries/daily-stats";
+import { type TableHeaderCheckboxState } from "@/shared/ui/table";
+import { campaignsQueryOptions } from "@/shared/queries/campaigns";
+import { dailyStatsQueryOptions } from "@/shared/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
 import { filterDailyStatsByVisibleCampaigns } from "../model/apply-campaign-filters";

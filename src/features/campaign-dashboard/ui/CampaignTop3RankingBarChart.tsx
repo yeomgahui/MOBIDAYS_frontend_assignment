@@ -3,10 +3,10 @@
 import { useCallback, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { BarChart } from "@/components/charts/BarChart";
-import { ChartCapsuleToggle } from "@/components/toggle-group";
-import { campaignsQueryOptions } from "@/queries/campaigns";
-import { dailyStatsQueryOptions } from "@/queries/daily-stats";
+import { BarChart } from "@/shared/ui/charts/BarChart";
+import { ChartCapsuleToggle } from "@/shared/ui/toggle-group";
+import { campaignsQueryOptions } from "@/shared/queries/campaigns";
+import { dailyStatsQueryOptions } from "@/shared/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
 import { filterDailyStatsByVisibleCampaigns } from "../model/apply-campaign-filters";

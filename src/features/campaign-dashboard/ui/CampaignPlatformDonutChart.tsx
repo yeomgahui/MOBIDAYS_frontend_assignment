@@ -3,11 +3,11 @@
 import { useCallback, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { DonutChart, type DonutChartDatum } from "@/components/charts/DonutChart";
-import { ChartCapsuleToggle } from "@/components/toggle-group";
-import { formatCompactCount, formatKrw } from "@/lib/format";
-import { campaignsQueryOptions } from "@/queries/campaigns";
-import { dailyStatsQueryOptions } from "@/queries/daily-stats";
+import { DonutChart, type DonutChartDatum } from "@/shared/ui/charts/DonutChart";
+import { ChartCapsuleToggle } from "@/shared/ui/toggle-group";
+import { formatCompactCount, formatKrw } from "@/shared/lib/format";
+import { campaignsQueryOptions } from "@/shared/queries/campaigns";
+import { dailyStatsQueryOptions } from "@/shared/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
 import { filterDailyStatsByVisibleCampaigns } from "../model/apply-campaign-filters";

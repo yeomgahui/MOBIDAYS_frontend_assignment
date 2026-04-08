@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { fetchDailyStats } from "@/api/daily-stats";
+import { fetchDailyStats } from "@/shared/api/daily-stats";
 import {
   toExecutionRangeQueryParams,
   type CampaignFilters,

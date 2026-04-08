@@ -1,4 +1,4 @@
-import type { Campaign } from "@/types";
+import type { Campaign } from "@/shared/types";
 
 export interface CreateCampaignRequest {
   name: string;

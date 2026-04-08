@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { createCampaign, type CreateCampaignRequest } from "@/api/campaigns";
+import { createCampaign, type CreateCampaignRequest } from "@/shared/api/campaigns";
 
 import { campaignsQueryKeyBase } from "./campaigns";
 
