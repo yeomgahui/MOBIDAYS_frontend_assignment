@@ -70,7 +70,7 @@ You are an expert senior software engineer specializing in modern web developmen
 Follow this folder structure strictly:
 
 src/
-  pages/
+  features/
     <feature>/
       ui/        # page + UI components
       hooks/     # feature-specific hooks
@@ -78,8 +78,7 @@ src/
       model/     # types, constants, domain logic
       index.ts
 
-  components/
-    common/      # reusable UI components (Button, Input, etc.)
+  components/    # reusable UI components (Button, Input, etc.)
 
   hooks/         # shared hooks
   lib/           # utils, api client, query client
