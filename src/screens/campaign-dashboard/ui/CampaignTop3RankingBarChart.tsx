@@ -9,16 +9,16 @@ import { campaignsQueryOptions } from "@/screens/campaign-dashboard/queries/camp
 import { dailyStatsQueryOptions } from "@/screens/campaign-dashboard/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
-import { filterDailyStatsByVisibleCampaigns } from "../model/apply-campaign-filters";
-import { buildCampaignManagementRows } from "../model/campaign-management-table-model";
 import {
   buildRankingBarChartData,
+  buildCampaignManagementRows,
+  filterDailyStatsByVisibleCampaigns,
   RANKING_METRIC_CONFIG,
   RANKING_METRICS,
   selectTopCampaignsByMetric,
   type RankingBarChartDatum,
   type RankingMetric,
-} from "../model/campaign-ranking-metrics";
+} from "../model/campaign-performance-model";
 
 /** 1·2·3위 막대 색 (하단→상단 표시 순과 무관하게 `rank`로 매핑) */
 const RANK_BAR_FILLS: Record<number, string> = {

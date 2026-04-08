@@ -8,9 +8,11 @@ import { campaignsQueryOptions } from "@/screens/campaign-dashboard/queries/camp
 import { dailyStatsQueryOptions } from "@/screens/campaign-dashboard/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
-import { filterDailyStatsByVisibleCampaigns } from "../model/apply-campaign-filters";
 import {
   buildCampaignManagementRows,
+  filterDailyStatsByVisibleCampaigns,
+} from "../model/campaign-performance-model";
+import {
   campaignManagementTotalPages,
   filterCampaignRowsBySearch,
   type CampaignManagementBulkStatus,

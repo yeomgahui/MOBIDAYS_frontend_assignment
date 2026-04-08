@@ -1,10 +1,10 @@
 import { compareAsc } from "date-fns";
 
 import { parseDateString } from "@/shared/lib/date";
-import { aggregateCampaignMetrics } from "@/shared/lib/metrics";
 import type { Campaign } from "@/shared/types/campaign";
-import type { DailyStat } from "@/shared/types/daily-stat";
 import type { DateString } from "@/shared/types/date-string";
+
+import type { CampaignManagementTableRow } from "./campaign-performance-model";
 
 /** 벌크/오버라이드에 쓰는 상태 값(API `CampaignStatus`의 부분집합) */
 export type CampaignManagementBulkStatus = "active" | "paused" | "ended";
@@ -20,24 +20,6 @@ export type CampaignManagementSortKey =
 export interface CampaignManagementSortState {
   key: CampaignManagementSortKey;
   direction: "asc" | "desc";
-}
-
-/** 테이블 한 행의 정렬·필터용 원시 값(포맷은 UI에서) */
-export interface CampaignManagementTableRow {
-  id: string;
-  name: string;
-  apiStatus: Campaign["status"];
-  platform: string;
-  /** 대시보드 기간·캠페인에 맞게 필터된 일별 통계의 비용 합계 */
-  totalSpend: number;
-  startDate: DateString | null;
-  endDate: DateString | null;
-  /** CTR (%), 노출 0 등으로 계산 불가 시 null */
-  ctr: number | null;
-  /** CPC (원), 클릭 0이면 null */
-  cpc: number | null;
-  /** ROAS (%), 집행비 0·전환가치 없음이면 null */
-  roas: number | null;
 }
 
 export const CAMPAIGN_MANAGEMENT_PAGE_SIZE = 10;
@@ -79,44 +61,6 @@ function compareNullableNumbersAsc(
     return 0;
   }
   return a < b ? -1 : 1;
-}
-
-function groupDailyStatsByCampaign(
-  stats: DailyStat[],
-): Map<string, DailyStat[]> {
-  const map = new Map<string, DailyStat[]>();
-  for (const row of stats) {
-    const list = map.get(row.campaignId);
-    if (list) {
-      list.push(row);
-    } else {
-      map.set(row.campaignId, [row]);
-    }
-  }
-  return map;
-}
-
-export function buildCampaignManagementRows(
-  campaigns: Campaign[],
-  filteredDailyStats: DailyStat[],
-): CampaignManagementTableRow[] {
-  const byCampaign = groupDailyStatsByCampaign(filteredDailyStats);
-  return campaigns.map((campaign) => {
-    const stats = byCampaign.get(campaign.id) ?? [];
-    const { totals, metrics } = aggregateCampaignMetrics(stats);
-    return {
-      id: campaign.id,
-      name: campaign.name ?? "",
-      apiStatus: campaign.status,
-      platform: campaign.platform,
-      totalSpend: totals.cost,
-      startDate: campaign.startDate,
-      endDate: campaign.endDate,
-      ctr: metrics.ctr,
-      cpc: metrics.cpc,
-      roas: metrics.roas,
-    };
-  });
 }
 
 export function filterCampaignRowsBySearch(

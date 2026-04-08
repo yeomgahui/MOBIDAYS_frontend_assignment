@@ -5,6 +5,22 @@ import type { DailyStat } from "@/shared/types";
 
 export type TrendMetric = "impressions" | "clicks";
 
+/** Daily trend line chart의 표시 순서/라벨/색상(표현 레이어 전용). */
+export const DAILY_TREND_CHART_DISPLAY_METRIC_ORDER: readonly TrendMetric[] = [
+  "impressions",
+  "clicks",
+];
+
+export const DAILY_TREND_CHART_DISPLAY_METRIC_LABELS: Record<TrendMetric, string> = {
+  impressions: "노출수",
+  clicks: "클릭수",
+};
+
+export const DAILY_TREND_CHART_DISPLAY_METRIC_STROKES: Record<TrendMetric, string> = {
+  impressions: "#6366f1",
+  clicks: "#14b8a6",
+};
+
 export interface DailyTrendChartRow
   extends Record<string, string | number | undefined> {
   date: string;

@@ -24,6 +24,16 @@ export const PLATFORM_DONUT_METRIC_LABELS: Record<PlatformDonutMetric, string> =
     conversions: "전환수",
   };
 
+/** 플랫폼 도넛 차트/범례의 표시 색상(표현 레이어 전용). */
+export const PLATFORM_DONUT_CHART_DISPLAY_FILLS: Record<
+  CampaignFilterPlatform,
+  string
+> = {
+  Google: "#6366f1",
+  Meta: "#14b8a6",
+  Naver: "#f59e0b",
+};
+
 export interface PlatformShareSlice {
   platform: CampaignFilterPlatform;
   value: number;

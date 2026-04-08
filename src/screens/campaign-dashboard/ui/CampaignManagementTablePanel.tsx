@@ -26,9 +26,9 @@ import {
   type CampaignManagementBulkStatus,
   type CampaignManagementSortKey,
   type CampaignManagementSortState,
-  type CampaignManagementTableRow,
   resolveEffectiveCampaignStatus,
 } from "../model/campaign-management-table-model";
+import type { CampaignManagementTableRow } from "../model/campaign-performance-model";
 
 const BULK_STATUS_OPTIONS: { value: CampaignManagementBulkStatus; label: string }[] =
   [

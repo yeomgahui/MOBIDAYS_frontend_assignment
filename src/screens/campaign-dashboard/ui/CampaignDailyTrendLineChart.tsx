@@ -6,15 +6,15 @@ import { format, isValid, parseISO } from "date-fns";
 import { LineChart, type LineChartSeries } from "@/shared/ui/charts/LineChart";
 import { ChartCapsuleToggle } from "@/shared/ui/toggle-group";
 
+import {
+  DAILY_TREND_CHART_DISPLAY_METRIC_LABELS,
+  DAILY_TREND_CHART_DISPLAY_METRIC_ORDER,
+  DAILY_TREND_CHART_DISPLAY_METRIC_STROKES,
+} from "../model/build-daily-trend-chart-data";
 import type {
   DailyTrendChartRow,
   TrendMetric,
 } from "../model/build-daily-trend-chart-data";
-import {
-  DAILY_TREND_METRIC_LABELS,
-  DAILY_TREND_METRIC_ORDER,
-  DAILY_TREND_METRIC_STROKES,
-} from "../model/daily-trend-chart-display";
 import { buildTrendTooltipContent } from "./DailyTrendChartTooltip";
 
 export interface CampaignDailyTrendLineChartProps {
@@ -36,12 +36,12 @@ export function CampaignDailyTrendLineChart({
 
   const lineSeries: LineChartSeries<DailyTrendChartRow>[] = useMemo(() => {
     const series: LineChartSeries<DailyTrendChartRow>[] = [];
-    for (const metric of DAILY_TREND_METRIC_ORDER) {
+    for (const metric of DAILY_TREND_CHART_DISPLAY_METRIC_ORDER) {
       if (activeMetrics.includes(metric)) {
         series.push({
           dataKey: metric,
-          name: DAILY_TREND_METRIC_LABELS[metric],
-          stroke: DAILY_TREND_METRIC_STROKES[metric],
+          name: DAILY_TREND_CHART_DISPLAY_METRIC_LABELS[metric],
+          stroke: DAILY_TREND_CHART_DISPLAY_METRIC_STROKES[metric],
         });
       }
     }
@@ -55,9 +55,9 @@ export function CampaignDailyTrendLineChart({
 
   const metricToggleOptions = useMemo(
     () =>
-      DAILY_TREND_METRIC_ORDER.map((metric) => ({
+      DAILY_TREND_CHART_DISPLAY_METRIC_ORDER.map((metric) => ({
         value: metric,
-        label: DAILY_TREND_METRIC_LABELS[metric],
+        label: DAILY_TREND_CHART_DISPLAY_METRIC_LABELS[metric],
       })),
     [],
   );

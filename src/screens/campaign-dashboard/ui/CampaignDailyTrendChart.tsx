@@ -7,11 +7,11 @@ import { campaignsQueryOptions } from "@/screens/campaign-dashboard/queries/camp
 import { dailyStatsQueryOptions } from "@/screens/campaign-dashboard/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
-import { filterDailyStatsByVisibleCampaigns } from "../model/apply-campaign-filters";
 import {
   buildDailyTrendChartData,
   type TrendMetric,
 } from "../model/build-daily-trend-chart-data";
+import { filterDailyStatsByVisibleCampaigns } from "../model/campaign-performance-model";
 import { CampaignDailyTrendLineChart } from "./CampaignDailyTrendLineChart";
 
 const INITIAL_METRICS: TrendMetric[] = ["impressions", "clicks"];

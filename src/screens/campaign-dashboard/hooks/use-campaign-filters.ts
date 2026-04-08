@@ -11,9 +11,9 @@ import {
   CAMPAIGN_FILTER_PLATFORMS,
   CAMPAIGN_FILTER_STATUSES,
   createDefaultCampaignFilters,
+  parseAsLocalYmd,
   type CampaignFilters,
 } from "../model/campaign-filters";
-import { parseAsLocalYmd } from "../model/campaign-filter-parsers";
 
 const filterQueryUrlKeys = {
   execFrom: "from",

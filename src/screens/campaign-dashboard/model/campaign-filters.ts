@@ -1,5 +1,17 @@
-import { endOfMonth, format, startOfMonth } from "date-fns";
+import {
+  endOfMonth,
+  format,
+  format as formatDate,
+  isMatch,
+  isValid,
+  parse,
+  startOfMonth,
+} from "date-fns";
+import { createParser } from "nuqs";
 
+/**
+ * 필터 도메인 모델/기본값/HTTP 쿼리 직렬화와 URL parser를 함께 담당합니다.
+ */
 export const CAMPAIGN_FILTER_STATUSES = ["active", "paused", "ended"] as const;
 export type CampaignFilterStatus = (typeof CAMPAIGN_FILTER_STATUSES)[number];
 
@@ -61,3 +73,25 @@ export function toCampaignQueryParams(
   }
   return params;
 }
+
+/**
+ * URL query parser는 필터 모델과 같이 유지해 경계를 단순화합니다.
+ * URL에는 타임존 없이 `YYYY-MM-DD`만 둡니다(로컬 달력 한 날짜).
+ */
+function serializeLocalYmd(date: Date): string {
+  return formatDate(date, "yyyy-MM-dd");
+}
+
+function parseLocalYmd(value: string): Date | null {
+  if (!isMatch(value, "yyyy-MM-dd")) {
+    return null;
+  }
+  const dt = parse(value, "yyyy-MM-dd", new Date());
+  return isValid(dt) ? dt : null;
+}
+
+export const parseAsLocalYmd = createParser({
+  parse: parseLocalYmd,
+  serialize: serializeLocalYmd,
+  eq: (a, b) => serializeLocalYmd(a) === serializeLocalYmd(b),
+});

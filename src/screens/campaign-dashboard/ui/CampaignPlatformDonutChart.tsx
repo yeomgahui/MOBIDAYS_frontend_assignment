@@ -10,14 +10,14 @@ import { campaignsQueryOptions } from "@/screens/campaign-dashboard/queries/camp
 import { dailyStatsQueryOptions } from "@/screens/campaign-dashboard/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
-import { filterDailyStatsByVisibleCampaigns } from "../model/apply-campaign-filters";
 import {
   buildPlatformShareChartData,
+  PLATFORM_DONUT_CHART_DISPLAY_FILLS,
   PLATFORM_DONUT_METRIC_LABELS,
   PLATFORM_DONUT_METRICS,
   type PlatformDonutMetric,
 } from "../model/build-platform-share-chart-data";
-import { PLATFORM_DONUT_CHART_FILLS } from "../model/platform-donut-chart-display";
+import { filterDailyStatsByVisibleCampaigns } from "../model/campaign-performance-model";
 import {
   CAMPAIGN_FILTER_PLATFORMS,
   type CampaignFilterPlatform,
@@ -28,7 +28,7 @@ function isFilterPlatform(s: string): s is CampaignFilterPlatform {
 }
 
 const PLATFORM_FILLS_RECORD: Record<string, string> = {
-  ...PLATFORM_DONUT_CHART_FILLS,
+  ...PLATFORM_DONUT_CHART_DISPLAY_FILLS,
 };
 
 export function CampaignPlatformDonutChart() {
@@ -197,7 +197,7 @@ export function CampaignPlatformDonutChart() {
           <li key={p} className="flex items-center gap-1.5">
             <span
               className="inline-block size-2.5 shrink-0 rounded-sm"
-              style={{ backgroundColor: PLATFORM_DONUT_CHART_FILLS[p] }}
+                style={{ backgroundColor: PLATFORM_DONUT_CHART_DISPLAY_FILLS[p] }}
               aria-hidden
             />
             <span>{p}</span>
