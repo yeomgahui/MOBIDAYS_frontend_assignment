@@ -15,6 +15,8 @@ import {
 } from "@/components/table";
 import type { Campaign } from "@/types/campaign";
 
+import { formatKrw } from "@/lib/format/krw-and-count";
+
 import {
   type CampaignManagementBulkStatus,
   type CampaignManagementSortKey,
@@ -37,12 +39,6 @@ const STATUS_CELL_LABEL: Record<Campaign["status"], string> = {
   running: "진행중",
   stopped: "일시중지",
 };
-
-const krwFormat = new Intl.NumberFormat("ko-KR", {
-  style: "currency",
-  currency: "KRW",
-  maximumFractionDigits: 0,
-});
 
 const plainThClass =
   "px-3 py-2 text-left text-xs font-medium text-zinc-600 dark:text-zinc-400";
@@ -73,7 +69,7 @@ function formatPeriodCell(
 }
 
 function formatTotalSpendCell(value: number): string {
-  return krwFormat.format(value);
+  return formatKrw(value);
 }
 
 function formatCtrCell(ctr: number | null): string {

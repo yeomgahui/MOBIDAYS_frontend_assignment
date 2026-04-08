@@ -12,6 +12,7 @@ import { CampaignCreateModal } from "./CampaignCreateModal";
 import { CampaignDailyTrendChart } from "./CampaignDailyTrendChart";
 import { CampaignFilterBar } from "./CampaignFilterBar";
 import { CampaignManagementTable } from "./CampaignManagementTable";
+import { CampaignPlatformDonutChart } from "./CampaignPlatformDonutChart";
 
 export function CampaignDashboard() {
   const { filters, setFilters, resetFilters } = useCampaignFilters();
@@ -73,7 +74,10 @@ export function CampaignDashboard() {
 
       <CampaignManagementTable />
 
+
       <CampaignDailyTrendChart />
+
+      <CampaignPlatformDonutChart />
     </div>
   );
 }

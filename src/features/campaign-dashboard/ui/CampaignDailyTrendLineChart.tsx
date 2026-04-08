@@ -4,10 +4,7 @@ import { useCallback, useMemo } from "react";
 import { format, isValid, parseISO } from "date-fns";
 
 import { LineChart, type LineChartSeries } from "@/components/charts/LineChart";
-import {
-  defaultToggleGroupRowClassName,
-  ToggleGroup,
-} from "@/components/toggle-group";
+import { ChartCapsuleToggle } from "@/components/toggle-group";
 
 import type {
   DailyTrendChartRow,
@@ -19,7 +16,6 @@ import {
   DAILY_TREND_METRIC_STROKES,
 } from "../model/daily-trend-chart-display";
 import { buildTrendTooltipContent } from "./DailyTrendChartTooltip";
-import { chartMetricToggleItemClassName } from "./campaign-daily-trend-chart.styles";
 
 export interface CampaignDailyTrendLineChartProps {
   data: readonly DailyTrendChartRow[];
@@ -57,11 +53,17 @@ export function CampaignDailyTrendLineChart({
     [activeMetrics],
   );
 
+  const metricToggleOptions = useMemo(
+    () =>
+      DAILY_TREND_METRIC_ORDER.map((metric) => ({
+        value: metric,
+        label: DAILY_TREND_METRIC_LABELS[metric],
+      })),
+    [],
+  );
+
   const handleMetricsValueChange = useCallback(
     (vals: string[]) => {
-      if (vals.length === 0) {
-        return;
-      }
       onActiveMetricsChange(vals as TrendMetric[]);
     },
     [onActiveMetricsChange],
@@ -69,26 +71,17 @@ export function CampaignDailyTrendLineChart({
 
   return (
     <div className="space-y-3">
-      <ToggleGroup
-        type="multiple"
-        className={defaultToggleGroupRowClassName}
+      <ChartCapsuleToggle
+        mode="multiple"
         aria-label="표시할 지표"
-        value={[...activeMetrics]}
+        options={metricToggleOptions}
+        value={activeMetrics}
         onValueChange={handleMetricsValueChange}
-      >
-        {DAILY_TREND_METRIC_ORDER.map((metric) => (
-          <ToggleGroup.Item
-            key={metric}
-            value={metric}
-            className={chartMetricToggleItemClassName}
-            disabled={
-              activeMetrics.length === 1 && activeMetrics.includes(metric)
-            }
-          >
-            {DAILY_TREND_METRIC_LABELS[metric]}
-          </ToggleGroup.Item>
-        ))}
-      </ToggleGroup>
+        preventEmpty
+        isItemDisabled={(val, selected) =>
+          selected.length === 1 && selected.includes(val)
+        }
+      />
       <LineChart<DailyTrendChartRow>
         data={data}
         xDataKey="date"
