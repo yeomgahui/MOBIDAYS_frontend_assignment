@@ -80,5 +80,5 @@ export const ModalDescription = forwardRef<
     />
   );
 });
-
 export type ModalProps = ComponentPropsWithoutRef<typeof Dialog.Root>;
+

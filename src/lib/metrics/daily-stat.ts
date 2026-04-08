@@ -65,20 +65,6 @@ function isAggregatableRow(stat: DailyStat): boolean {
   );
 }
 
-export function computeDailyStatMetrics(stat: DailyStat): DailyStatMetrics {
-  const s = normalizeDailyStatRow(stat);
-  const { impressions, clicks, conversions, cost } = s;
-  const ctr =
-    impressions > 0 ? (clicks / impressions) * 100 : null;
-  const cpc = clicks > 0 ? cost / clicks : null;
-  const cvr = clicks > 0 ? conversions / clicks : null;
-  const roas =
-    s.conversionsValue !== null && cost > 0
-      ? (s.conversionsValue / cost) * 100
-      : null;
-  return { ctr, cpc, cvr, roas };
-}
-
 function sumDailyStatsRaw(stats: DailyStat[]): AggregatedCampaignMetrics {
   let impressions = 0;
   let clicks = 0;
