@@ -13,6 +13,7 @@ import { CampaignDailyTrendChart } from "./CampaignDailyTrendChart";
 import { CampaignFilterBar } from "./CampaignFilterBar";
 import { CampaignManagementTable } from "./CampaignManagementTable";
 import { CampaignPlatformDonutChart } from "./CampaignPlatformDonutChart";
+import { CampaignTop3RankingBarChart } from "./CampaignTop3RankingBarChart";
 
 export function CampaignDashboard() {
   const { filters, setFilters, resetFilters } = useCampaignFilters();
@@ -76,6 +77,8 @@ export function CampaignDashboard() {
 
 
       <CampaignDailyTrendChart />
+
+      <CampaignTop3RankingBarChart />
 
       <CampaignPlatformDonutChart />
     </div>

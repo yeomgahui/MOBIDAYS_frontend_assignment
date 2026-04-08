@@ -15,6 +15,11 @@ import {
 } from "@/components/table";
 import type { Campaign } from "@/types/campaign";
 
+import {
+  formatCpcWonCell,
+  formatCtrCell,
+  formatRoasPercentCell,
+} from "@/lib/format/campaign-metric-format";
 import { formatKrw } from "@/lib/format/krw-and-count";
 
 import {
@@ -70,27 +75,6 @@ function formatPeriodCell(
 
 function formatTotalSpendCell(value: number): string {
   return formatKrw(value);
-}
-
-function formatCtrCell(ctr: number | null): string {
-  if (ctr === null) {
-    return "—";
-  }
-  return `${ctr.toFixed(2)}%`;
-}
-
-function formatCpcWonCell(cpc: number | null): string {
-  if (cpc === null) {
-    return "—";
-  }
-  return `${Math.round(cpc).toLocaleString("ko-KR")}원`;
-}
-
-function formatRoasPercentCell(roas: number | null): string {
-  if (roas === null) {
-    return "—";
-  }
-  return `${roas.toFixed(2)}%`;
 }
 
 export interface CampaignManagementTablePanelProps {
