@@ -3,11 +3,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 
-import { type TableHeaderCheckboxState } from "@/shared/ui/table";
 import { campaignsQueryOptions } from "@/screens/campaign-dashboard/queries/campaigns";
 import { dailyStatsQueryOptions } from "@/screens/campaign-dashboard/queries/daily-stats";
 
 import { useCampaignFilters } from "../hooks/use-campaign-filters";
+import { useTableRowSelection } from "../hooks/use-table-row-selection";
 import {
   buildCampaignManagementRows,
   filterDailyStatsByVisibleCampaigns,
@@ -36,9 +36,6 @@ export function CampaignManagementTable() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sort, setSort] = useState<CampaignManagementSortState | null>(null);
   const [page, setPage] = useState(1);
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(
-    () => new Set(),
-  );
   const [statusOverrides, setStatusOverrides] = useState<
     Record<string, CampaignManagementBulkStatus>
   >({});
@@ -95,20 +92,19 @@ export function CampaignManagementTable() {
     [sortedRows, effectivePage],
   );
 
-  const pageHeaderCheckboxState = useMemo((): TableHeaderCheckboxState => {
-    const ids = pageRows.map((r) => r.id);
-    if (ids.length === 0) {
-      return "unchecked";
-    }
-    const n = ids.filter((id) => selectedIds.has(id)).length;
-    if (n === 0) {
-      return "unchecked";
-    }
-    if (n === ids.length) {
-      return "checked";
-    }
-    return "indeterminate";
-  }, [pageRows, selectedIds]);
+  const pageRowIds = useMemo(
+    () => pageRows.map((row) => row.id),
+    [pageRows],
+  );
+
+  const {
+    selectedIds,
+    headerCheckboxState: pageHeaderCheckboxState,
+    handleToggleRow,
+    handleToggleAllRows: handleToggleAllOnPage,
+  } = useTableRowSelection({
+    rowIds: pageRowIds,
+  });
 
   const handleSearchQueryChange = useCallback((query: string) => {
     setSearchQuery(query);
@@ -126,37 +122,6 @@ export function CampaignManagementTable() {
       return { key, direction: "asc" };
     });
   }, []);
-
-  const handleToggleRow = useCallback((id: string) => {
-    setSelectedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  }, []);
-
-  const handleToggleAllOnPage = useCallback(() => {
-    const ids = pageRows.map((r) => r.id);
-    setSelectedIds((prev) => {
-      const allSelected =
-        ids.length > 0 && ids.every((id) => prev.has(id));
-      const next = new Set(prev);
-      if (allSelected) {
-        for (const id of ids) {
-          next.delete(id);
-        }
-      } else {
-        for (const id of ids) {
-          next.add(id);
-        }
-      }
-      return next;
-    });
-  }, [pageRows]);
 
   const handleBulkApply = useCallback(() => {
     if (selectedIds.size === 0) {
